@@ -23,6 +23,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <noscript><style>.estimator .choices,.estimator details,.estimator button,#estimate,.live-board{display:none}</style></noscript>
   <link rel="stylesheet" href="/style.css">
+  <script defer src="/fx.js"></script>
   <script>if (location.hash === "#devis" || location.hash === "#methode") location.replace("/" + location.hash.slice(1));</script>
 <script defer src="/studio.js"></script>
 </head>
@@ -57,6 +58,7 @@
         </div>
         <picture class="sculpture"><source media="(max-width: 600px)" srcset="/k-560.webp"><img src="/k-1024.webp" width="1024" height="1024" fetchpriority="high" alt=""></picture>
       </div>
+      <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Sites vitrines</span><span>Refontes</span><span>Maintenance</span><span>Mises à jour</span><span>Sauvegardes</span><span>Applications web</span><span>Outils métier</span><span>Espaces clients</span><span>Suivi des demandes</span><span>Devis en ligne</span><span>Sites vitrines</span><span>Refontes</span><span>Maintenance</span><span>Mises à jour</span><span>Sauvegardes</span><span>Applications web</span><span>Outils métier</span><span>Espaces clients</span><span>Suivi des demandes</span><span>Devis en ligne</span></div></div>
     </section>
     <section class="service-gallery" id="prestations" aria-labelledby="titre-prestations">
       <div class="wrap gallery-inner">
@@ -64,7 +66,7 @@
         <div class="gallery-grid">
           <article class="service-tile">
               <div class="tile-copy">
-                <div class="art site" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="tile-photo" aria-hidden="true"><img src="/vis-site.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></div>
                 <h3>Créer ou refaire un site</h3>
                 <p>Un site vitrine pour présenter votre activité et permettre à vos clients de vous contacter.</p>
                 <p class="overview-rate">À partir de 890&nbsp;€ TTC</p>
@@ -73,7 +75,7 @@
               </div>
           </article><article class="service-tile">
               <div class="tile-copy">
-                <div class="art maintenance" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="tile-photo" aria-hidden="true"><img src="/vis-maintenance.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></div>
                 <h3>Entretenir mon site</h3>
                 <p>Une panne à corriger, des mises à jour à faire ou un suivi régulier à confier.</p>
                 <p class="overview-rate">À partir de 69&nbsp;€ TTC / mois</p>
@@ -82,7 +84,7 @@
               </div>
           </article><article class="service-tile">
               <div class="tile-copy">
-                <div class="art application" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="tile-photo" aria-hidden="true"><img src="/vis-application.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></div>
                 <h3>Développer une application</h3>
                 <p>Un outil de suivi, un espace client ou une application web adaptée à votre équipe.</p>
                 <p class="overview-rate">À partir de 3 900&nbsp;€ TTC</p>
@@ -174,7 +176,8 @@
       </div>
     </section>
     <section class="welcome-note" aria-labelledby="titre-methode">
-      <div class="wrap welcome-grid">
+      <div class="wrap welcome-grid with-photo">
+        <figure class="welcome-photo" aria-hidden="true"><img src="/vis-dev.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>
         <h2 id="titre-methode">Je suis Thomas Aubert.</h2>
         <div>
           <p>Développeur indépendant à Saint-Cyr-sur-Morin, en Seine-et-Marne, je suis votre interlocuteur du premier échange à la mise en ligne. Avant de commencer, je vous remets un devis qui précise le travail, le prix et les délais. Après la livraison, je peux aussi assurer la maintenance.</p>
@@ -199,6 +202,8 @@
         </div>
       </div>
     </section>
+    
+    <section class="photo-band wide" aria-hidden="true"><div class="wrap"><div class="photo-frame"><img src="/vis-bandeau.webp" width="1600" height="685" alt="" loading="lazy" decoding="async"></div></div></section>
     <section class="wrap action-panel" aria-labelledby="titre-projet">
       <div><h2 id="titre-projet">Parlons de votre projet<span class="accent">.</span></h2><p>Une création, une refonte ou un site à remettre en état.</p></div>
       <a class="button" href="/devis/">Demander un devis</a>
