@@ -984,3 +984,23 @@ h3 { font-size: 20px; }
 .home-hero h1 { max-width: none; font-size: clamp(38px, 4.8vw, 72px); }
 .home-hero h1 span { display: block; }
 @media (max-width: 560px) { .home-hero h1 { font-size: clamp(34px, 9.6vw, 42px); } }
+
+/* ==========================================================================
+   Autres pages : hauts de page aérés, images agrandissables et vivantes
+   ========================================================================== */
+.page-hero, .method-hero, .service-intro { padding-block: clamp(64px, 8vw, 120px); gap: clamp(40px, 6vw, 96px); }
+.editorial-intro { padding-block: clamp(72px, 9vw, 128px); }
+.contact-grid.feature-hero { padding-block: clamp(64px, 8vw, 112px); }
+.page-hero h1, .editorial-intro h1, .contact h1, .contact-grid h1 { line-height: 1.08; letter-spacing: -.035em; }
+.feature-intro .eyebrow:not(.home-hero .eyebrow), .contact-grid .eyebrow { margin-bottom: clamp(18px, 2vw, 26px); }
+.page-hero .lead, .editorial-intro .lead, .contact-grid .lead, .hero-copy > p:not(.eyebrow):not(.from-price) { margin-top: clamp(20px, 2.2vw, 30px); line-height: 1.65; }
+.page-hero .actions, .contact-grid .actions { margin-top: clamp(28px, 3vw, 40px); gap: 16px; }
+.rate-panel { padding: clamp(26px, 2.6vw, 36px); }
+
+@media (hover: hover) {
+  .report-figure > img, .proof-shot > img { transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; }
+  .report-figure > img:hover, .proof-shot > img:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 0 0 1px var(--hair), 0 30px 70px rgba(16, 40, 85, .18); }
+  .comparison-grid .mock-page, .rate-panel, .application-card, .scope-list > div, .steps li, .demo-board { transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s; }
+  .comparison-grid .mock-page:hover, .scope-list > div:hover, .steps li:hover { transform: translateY(-4px); box-shadow: 0 18px 44px rgba(16, 40, 85, .12); }
+  .rate-panel:hover, .application-card:hover { transform: translateY(-5px); box-shadow: 0 30px 70px rgba(0, 0, 0, .35); }
+}

@@ -9,7 +9,7 @@
   onScroll();
 
   // Un clic sur certaines images les ouvre en grand.
-  const zoomables = document.querySelectorAll(".hero-visual .window, .app-shot, .photo-frame, .welcome-photo, .advice-photo");
+  const zoomables = document.querySelectorAll(".hero-visual .window, .app-shot, .photo-frame, .welcome-photo, .advice-photo, .report-figure > img, .proof-shot > img");
   if (zoomables.length && "HTMLDialogElement" in window) {
     const box = document.createElement("dialog");
     box.className = "lightbox";
@@ -20,7 +20,7 @@
     box.addEventListener("click", event => { if (event.target === box || event.target.closest(".lightbox-close")) box.close(); });
     box.addEventListener("close", () => big.removeAttribute("src"));
     for (const element of zoomables) {
-      const img = element.querySelector("img");
+      const img = element.matches("img") ? element : element.querySelector("img");
       if (!img) continue;
       element.closest("[aria-hidden]")?.removeAttribute("aria-hidden");
       element.classList.add("zoomable");
@@ -31,6 +31,15 @@
       element.addEventListener("click", open);
       element.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
+      });
+    }
+    // Les liens vers une capture l’ouvrent aussi en grand, sans quitter la page.
+    for (const link of document.querySelectorAll("a[href$=\".png\"], a[href$=\".webp\"], a[href$=\".jpg\"]")) {
+      link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        big.src = link.href;
+        box.showModal();
       });
     }
   }
