@@ -654,3 +654,28 @@ article:nth-child(4) > .project-shot, .work-case:nth-of-type(4) .project-shot { 
   .photo-frame, .photo-band.wide .photo-frame { aspect-ratio: 4 / 3; border-radius: 20px; }
   .feature-intro + .photo-band { background: linear-gradient(var(--night) 35%, #fff 35%); }
 }
+
+/* Téléphone : cadrage resserré */
+@media (max-width: 560px) {
+  :root { --gutter: 18px; --space: 64px; --radius: 22px; }
+  .hero, .home-hero { gap: 8px; padding-block: 40px 28px; }
+  .home-hero h1 { font-size: clamp(40px, 11.5vw, 52px); }
+  .home-hero .lead { font-size: 17px; }
+  .sculpture { width: 78%; margin: 4px auto -6%; }
+  .marquee { padding-block: 18px; }
+  .marquee span { font-size: 15px; gap: 32px; }
+  .marquee-track { gap: 32px; }
+  .tile-copy { padding: 22px; gap: 12px; }
+  .tile-photo { margin: -10px -10px 6px; border-radius: 14px; }
+  .plan-card, .offer-grid article { padding: 26px 22px; }
+  .gallery-grid, .plan-grid, .offer-grid, .application-grid { gap: 18px; }
+  .work-preview-grid { gap: 44px; }
+  .work-case, .example-list article { padding-block: 28px; }
+  .photo-frame, .photo-band.wide .photo-frame { aspect-ratio: 4 / 3; border-radius: 18px; }
+  .welcome-photo { aspect-ratio: 4 / 3; }
+  .section-heading, .gallery-inner > h2, .plans > h2, .offer > h2, .project-examples > h2, .work-list > h2 { margin-bottom: 28px; }
+  .application-card { padding: 30px 22px 0; }
+  .app-shot { margin-inline: -6px; }
+  .action-panel { align-items: flex-start; }
+  .question-list summary { padding: 18px 0; }
+}
