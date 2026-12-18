@@ -749,3 +749,57 @@ h2 { font-size: clamp(34px, 4.8vw, 64px); }
 @media (max-width: 1000px) {
   .service-tile:not(:first-child) .tile-photo::after { background: linear-gradient(180deg, rgba(7, 12, 25, .1) 0%, rgba(7, 12, 25, .6) 40%, rgba(7, 12, 25, .95) 100%); }
 }
+
+/* ==========================================================================
+   Pages plus compactes : moins de blanc, éléments moins gros
+   ========================================================================== */
+:root { --space: clamp(48px, 6vw, 88px); --gutter: clamp(18px, 3.2vw, 56px); --radius: 20px; }
+body { font-size: 16px; }
+h1 { font-size: clamp(36px, 4.6vw, 60px); }
+h2 { font-size: clamp(28px, 3.2vw, 42px); }
+h3 { font-size: 20px; }
+.lead { font-size: clamp(17px, 1.3vw, 19px); }
+.hero { gap: clamp(28px, 4vw, 64px); padding-block: clamp(44px, 6vw, 80px); }
+.page-hero h1, .contact h1 { font-size: clamp(34px, 4vw, 52px); }
+.home-hero { min-height: 0; padding-block: clamp(40px, 5vw, 72px) clamp(24px, 3vw, 40px); }
+.home-hero h1 { font-size: clamp(40px, 5.2vw, 76px); }
+.home-hero .lead { font-size: clamp(17px, 1.3vw, 19px); }
+@media (min-width: 821px) { .sculpture { width: min(100%, 62svh); margin: -6% auto -6% 0; } }
+.marquee { padding-block: 16px; }
+.marquee span { font-size: clamp(15px, 1.2vw, 17px); }
+.section-heading, .gallery-inner > h2, .plans > h2, .offer > h2, .project-examples > h2, .work-list > h2 { margin-bottom: clamp(22px, 3vw, 36px); }
+.gallery-grid { grid-auto-rows: minmax(260px, auto); gap: clamp(14px, 1.6vw, 24px); }
+.service-tile h3 { font-size: clamp(21px, 1.8vw, 26px); }
+.service-tile:first-child h3 { font-size: clamp(26px, 2.6vw, 36px); }
+.tile-copy { padding: clamp(22px, 2vw, 30px); gap: 10px; }
+.plan-grid, .offer-grid, .application-grid { gap: clamp(14px, 1.6vw, 24px); }
+.plan-card, .offer-grid article { padding: clamp(24px, 2.2vw, 32px); }
+.work-preview-grid { gap: clamp(32px, 4vw, 56px) clamp(18px, 2vw, 32px); }
+.work-case { padding-block: clamp(32px, 3.5vw, 52px); gap: 20px clamp(24px, 5vw, 72px); }
+.example-list article { padding-block: 24px; }
+.scope-list > div { padding: 18px 22px; }
+.question-list summary { min-height: 52px; padding: 14px 0; }
+.photo-frame { aspect-ratio: 21 / 8; border-radius: 22px; }
+.photo-band.wide .photo-frame { aspect-ratio: 21 / 7; }
+.welcome-photo { aspect-ratio: 4 / 3; }
+.welcome-grid.with-photo { row-gap: 14px; }
+.application-card { padding: clamp(28px, 3vw, 40px) clamp(22px, 2.6vw, 32px) 0; }
+.action-panel h2 { font-size: clamp(28px, 3.2vw, 42px); }
+@media (max-width: 1000px) {
+  .gallery-grid { grid-auto-rows: minmax(300px, auto); }
+  .service-tile:first-child { min-height: 360px; }
+}
+@media (max-width: 820px) {
+  .photo-frame, .photo-band.wide .photo-frame { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 560px) {
+  :root { --space: 48px; --gutter: 16px; }
+  h1, .page-hero h1 { font-size: clamp(32px, 9vw, 40px); }
+  h2 { font-size: clamp(26px, 7.4vw, 32px); }
+  .home-hero h1 { font-size: clamp(36px, 10.5vw, 44px); }
+  .hero, .home-hero { padding-block: 32px 20px; }
+  .sculpture { width: 62%; margin: 0 auto -6%; }
+  .gallery-grid { grid-auto-rows: minmax(320px, auto); }
+  .service-tile:first-child { min-height: 340px; }
+}
+.photo-frame, .photo-band.wide .photo-frame { max-height: 440px; width: 100%; }
