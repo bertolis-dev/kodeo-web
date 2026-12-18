@@ -7,6 +7,34 @@
   const onScroll = () => header && header.classList.toggle("scrolled", scrollY > 8);
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  // Un clic sur certaines images les ouvre en grand.
+  const zoomables = document.querySelectorAll(".hero-visual .window, .app-shot, .photo-frame, .welcome-photo, .advice-photo");
+  if (zoomables.length && "HTMLDialogElement" in window) {
+    const box = document.createElement("dialog");
+    box.className = "lightbox";
+    box.setAttribute("aria-label", "Image agrandie");
+    box.innerHTML = '<button class="lightbox-close" type="button" aria-label="Fermer">×</button><img alt="">';
+    document.body.append(box);
+    const big = box.querySelector("img");
+    box.addEventListener("click", event => { if (event.target === box || event.target.closest(".lightbox-close")) box.close(); });
+    box.addEventListener("close", () => big.removeAttribute("src"));
+    for (const element of zoomables) {
+      const img = element.querySelector("img");
+      if (!img) continue;
+      element.closest("[aria-hidden]")?.removeAttribute("aria-hidden");
+      element.classList.add("zoomable");
+      element.setAttribute("role", "button");
+      element.tabIndex = 0;
+      element.setAttribute("aria-label", "Agrandir l’image");
+      const open = () => { big.src = img.currentSrc || img.src; box.showModal(); };
+      element.addEventListener("click", open);
+      element.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
+      });
+    }
+  }
+
   if (calm || !("IntersectionObserver" in window)) return;
 
   // Apparition douce des blocs quand ils entrent à l'écran.

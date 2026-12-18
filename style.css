@@ -944,3 +944,43 @@ h3 { font-size: 20px; }
   .hero-visual .window-stack { aspect-ratio: 16 / 11; }
   .stats-band { margin-top: 20px; }
 }
+
+/* ==========================================================================
+   Accueil aéré, images agrandissables, mouvement au survol
+   ========================================================================== */
+.home-hero { padding-block: clamp(72px, 9vw, 128px) clamp(48px, 5vw, 72px); }
+.home-hero .eyebrow { margin-bottom: clamp(28px, 3vw, 40px); }
+.home-hero h1 { max-width: 15ch; font-size: clamp(42px, 5.6vw, 80px); line-height: 1.08; letter-spacing: -.035em; }
+.home-hero h1 span { display: inline-block; margin-top: .08em; }
+.home-hero .lead { max-width: 46ch; margin-top: clamp(24px, 2.6vw, 36px); line-height: 1.65; }
+.home-hero .actions { gap: 16px; margin-top: clamp(32px, 3.4vw, 48px); }
+.home-hero .from-price { margin-top: 28px; letter-spacing: .01em; }
+
+/* Images agrandissables */
+.zoomable { cursor: zoom-in; }
+.zoomable:focus-visible { outline: 3px solid var(--signal); outline-offset: 4px; }
+.lightbox { max-width: min(1400px, 94vw); max-height: 92vh; padding: 0; border: 0; border-radius: 18px; background: transparent; overflow: visible; }
+.lightbox::backdrop { background: rgba(4, 8, 18, .86); backdrop-filter: blur(6px); }
+.lightbox img { display: block; max-width: 100%; max-height: 88vh; width: auto; height: auto; border-radius: 18px; box-shadow: 0 40px 120px rgba(0, 0, 0, .6); }
+.lightbox-close { position: absolute; top: -18px; right: -18px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }
+.lightbox-close:hover { background: var(--signal); }
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] { animation: zoom-in .35s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes zoom-in { from { opacity: 0; scale: .94; } }
+}
+@media (max-width: 560px) { .lightbox-close { top: 8px; right: 8px; } }
+
+/* Mouvement au survol */
+@media (hover: hover) {
+  .photo-frame img, .welcome-photo img, .advice-photo img, .app-shot img, .project-shot img, .tile-photo img { transition: scale .7s cubic-bezier(.2, .8, .2, 1), transform .2s linear; }
+  .photo-frame:hover img, .welcome-photo:hover img, .advice-photo:hover img, .app-shot:hover img, .project-shot:hover img { scale: 1.05; }
+  .photo-frame, .welcome-photo, .advice-photo, .project-shot { transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; }
+  .photo-frame:hover, .welcome-photo:hover, .advice-photo:hover, .project-shot:hover { transform: translateY(-6px); box-shadow: 0 40px 90px rgba(7, 12, 25, .32); }
+  .hero-visual .window { transition: transform .6s cubic-bezier(.2, .8, .2, 1), box-shadow .6s; }
+  .hero-visual .window:hover { z-index: 3; transform: translateY(-10px) scale(1.02); box-shadow: 0 50px 110px rgba(0, 0, 0, .6); }
+  .hero-visual .window-stack:hover .window.back:not(:hover) { transform: translate(14px, -8px); }
+  .hero-visual .window-stack:hover .window.front:not(:hover) { transform: translate(-12px, 8px); }
+}
+.home-hero h1 { max-width: none; font-size: clamp(38px, 4.8vw, 72px); }
+.home-hero h1 span { display: block; }
+@media (max-width: 560px) { .home-hero h1 { font-size: clamp(34px, 9.6vw, 42px); } }
