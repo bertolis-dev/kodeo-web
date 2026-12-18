@@ -14,7 +14,7 @@ const quotePrice=document.querySelector("#quote-price");
 function showPrice(){
   const rate=formula.selectedOptions[0]?.dataset.rate;
   quotePrice.hidden=!rate || formula.parentElement.hidden;
-  quotePrice.textContent=rate?"Tarif indicatif : "+rate:"";
+  quotePrice.textContent=rate?"Tarif indicatif · "+rate:"";
 }
 const isSite=()=>service.selectedOptions[0]?.dataset.key==="site";
 const careNote=()=>isSite() && extraCare.value?"Maintenance souhaitée : "+extraCare.selectedOptions[0].textContent:"";
@@ -129,12 +129,12 @@ submit.before(prev,next);
 let stage=0;
 function showStep(n,focus=true){
   stage=n;
-  heading.textContent="Étape "+(n+1)+" sur 3 : "+["votre besoin","projet et rendez-vous","vos coordonnées"][n];
+  heading.textContent=(n+1)+" / 3 · "+["Votre besoin","Projet et rendez-vous","Vos coordonnées"][n];
   groups.forEach((g,i)=>g.forEach(el=>el.hidden=i!==n));
   careLabel.hidden=n!==0||!isSite();
   showPrice();
   review.hidden=n!==2;
-  review.textContent=n===2?["Votre demande",service.value,formula.value && formula.selectedOptions[0].textContent+" ("+formula.selectedOptions[0].dataset.rate+")",careNote(),budget.value && "Budget : "+budget.value,deadline.value && "Échéance : "+deadline.value,meetingNote(),project.value].filter(Boolean).join("\n"):"";
+  review.textContent=n===2?["Votre demande",service.value,formula.value && formula.selectedOptions[0].textContent+" · "+formula.selectedOptions[0].dataset.rate,careNote(),budget.value && "Budget : "+budget.value,deadline.value && "Échéance : "+deadline.value,meetingNote(),project.value].filter(Boolean).join("\n"):"";
   prev.hidden=n===0;next.hidden=n===2;
   if(focus)heading.focus();
 }
