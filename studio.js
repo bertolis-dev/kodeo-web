@@ -16,7 +16,7 @@ if(find("rates")){
       <p>${p.summary}</p>
       ${monthly?'<p class="year">Sur 12 mois, à partir de <b>'+total+' TTC</b> pour 12 mensualités'+(initial?' et la création du site':'')+'.</p>':''}
       <ul>${p.features.map(f=>'<li>'+f+'</li>').join("")}</ul>
-      ${extra?'<p>'+extra.name+' · '+extra.summary+'</p>':''}
+      ${extra?'<p>'+extra.name+' : '+extra.summary+'</p>':''}
       <p>${offer.extra} ${extra?rates.maintenance.extra:""}</p>`;
     const query=new URLSearchParams({prestation:kind.value,formule:p.key});
     if(extra)query.set("suivi",extra.key);
