@@ -1164,3 +1164,31 @@ h3 { font-size: 20px; }
   .hero-visual .window.front:hover { transform: translateY(-4px); box-shadow: 0 34px 80px rgba(0, 0, 0, .55); }
 }
 .hero-visual .window.back, .hero-visual .window.back:hover { z-index: 1; } .hero-visual .window.front, .hero-visual .window.front:hover { z-index: 2; }
+
+/* ==========================================================================
+   Typographie des titres : plus affirmée, plus serrée, mieux équilibrée
+   ========================================================================== */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+p, li, dd { text-wrap: pretty; }
+h1, h2 { font-weight: 700; text-wrap: balance; }
+h2 { font-size: clamp(32px, 3.9vw, 54px); line-height: 1.05; letter-spacing: -.042em; }
+h3 { letter-spacing: -.025em; }
+.home-hero h1 { font-size: clamp(44px, 6vw, 88px); line-height: 1.02; letter-spacing: -.05em; }
+.page-hero h1, .editorial-intro h1, .contact h1, .contact-grid h1 { font-size: clamp(40px, 5vw, 68px); line-height: 1.03; letter-spacing: -.048em; }
+.home-hero .hook { letter-spacing: -.025em; }
+.lead { letter-spacing: -.01em; }
+.eyebrow, .work-label, .demo-kicker, .audience-tag { font-feature-settings: "ss01"; }
+.stats strong, .rate-value strong, #estimate strong, .overview-rate, .intro-index strong { font-variant-numeric: tabular-nums; }
+.action-panel h2, .cta-content h2 { letter-spacing: -.045em; }
+@media (max-width: 560px) {
+  h2 { font-size: clamp(30px, 8.4vw, 38px); }
+  .home-hero h1 { font-size: clamp(40px, 11.6vw, 54px); }
+  .page-hero h1, .editorial-intro h1 { font-size: clamp(36px, 10vw, 46px); }
+}
+
+/* Photos : un même étalonnage, légèrement bleuté, pour que les images parlent d'une seule voix */
+.tile-photo img, .photo-frame img, .welcome-photo img, .advice-photo img, .cta-frame img, .related-card img { filter: saturate(.86) contrast(1.06) brightness(.97); }
+.photo-frame, .welcome-photo, .advice-photo { position: relative; isolation: isolate; }
+.photo-frame::after, .welcome-photo::after, .advice-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; background: linear-gradient(135deg, rgba(23, 79, 214, .28), rgba(7, 12, 25, 0) 55%, rgba(141, 246, 255, .14)); mix-blend-mode: soft-light; pointer-events: none; }
+.photo-frame::before, .welcome-photo::before, .advice-photo::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); pointer-events: none; }
+.photo-frame img[src*="vis-application"] { object-position: 50% 12%; } .tile-photo img[src*="vis-application"], .related-card img[src*="vis-application"] { object-position: 60% 20%; }
