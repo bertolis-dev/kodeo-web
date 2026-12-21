@@ -8,6 +8,11 @@
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // Menu du téléphone : le libellé indique « Fermer » quand il est ouvert.
+  const menu = document.querySelector(".mobile-menu");
+  const label = menu && [...menu.querySelector("summary").childNodes].find(node => node.nodeType === 3 && node.textContent.trim());
+  if (label) menu.addEventListener("toggle", () => { label.textContent = menu.open ? "Fermer" : "Menu"; });
+
   // Un clic sur certaines images les ouvre en grand.
   const zoomables = document.querySelectorAll(".hero-visual .window, .app-shot, .photo-frame, .welcome-photo, .advice-photo, .report-figure > img, .proof-shot > img");
   if (zoomables.length && "HTMLDialogElement" in window) {
