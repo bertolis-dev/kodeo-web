@@ -1155,3 +1155,12 @@ h3 { font-size: 20px; }
   .work-intro { font-size: 16px; }
 }
 .service-gallery .split-heading p { color: var(--text); }
+
+/* Captures de l'accueil : au survol, juste un léger mouvement, sans écarter les fenêtres */
+@media (hover: hover) {
+  .hero-visual .window-stack:hover .window.back:not(:hover),
+  .hero-visual .window-stack:hover .window.front:not(:hover) { transform: none; }
+  .hero-visual .window.back:hover,
+  .hero-visual .window.front:hover { transform: translateY(-4px); box-shadow: 0 34px 80px rgba(0, 0, 0, .55); }
+}
+.hero-visual .window.back, .hero-visual .window.back:hover { z-index: 1; } .hero-visual .window.front, .hero-visual .window.front:hover { z-index: 2; }
