@@ -1116,3 +1116,42 @@ h3 { font-size: 20px; }
   #exemple-refonte:has(.wipe) > .sample-link { grid-row: 4; align-self: start; }
 }
 @media (min-width: 1001px) { .content-split > div:first-child { position: sticky; top: 96px; align-self: start; } }
+
+/* Accueil : plus de contenu */
+.service-gallery .split-heading h2 { color: inherit; }
+.service-gallery .split-heading p { color: var(--night-muted); }
+.work-intro { max-width: 62ch; margin: -8px 0 clamp(24px, 3vw, 40px); color: var(--night-muted); font-size: 18px; line-height: 1.6; }
+
+.audience { padding-block: var(--space) 0; background: #fff; }
+.audience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+.audience-grid article { display: flex; flex-direction: column; padding: 30px 28px; border-radius: 22px; background: var(--paper); transition: transform .45s cubic-bezier(.2, .8, .2, 1), background .45s; }
+.audience-tag { margin: 0 0 14px; color: var(--blue); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.audience-grid h3 { margin: 0 0 10px; font-size: 22px; letter-spacing: -.02em; }
+.audience-grid p:not(.audience-tag) { margin: 0 0 18px; color: var(--text); line-height: 1.6; }
+.audience-grid .text-link { margin-top: auto; }
+@media (hover: hover) { .audience-grid article:hover { transform: translateY(-4px); background: #eef3fc; } }
+
+.welcome-grid .about-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0 24px; padding: 0; list-style: none; }
+.about-facts li { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--card-line); border-radius: 14px; background: #fff; }
+.about-facts strong { color: var(--ink); font-size: 16px; }
+.about-facts span { color: var(--muted); font-size: 13px; line-height: 1.35; }
+
+.home-steps { padding-block: var(--space); background: var(--night); color: var(--night-muted); }
+.home-steps h2 { color: #fff; }
+.home-steps h2 .accent { color: var(--signal); }
+.home-steps .split-heading p { color: var(--night-muted); }
+.home-steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); margin: 0 0 28px; padding: 0; list-style: none; counter-reset: etape; }
+.home-steps-grid li { position: relative; padding: 30px 28px; border: 1px solid rgba(146, 234, 255, .14); border-radius: 22px; background: linear-gradient(180deg, #16223a, #101a2e); counter-increment: etape; }
+.home-steps-grid li::before { content: "Étape " counter(etape); display: inline-block; margin-bottom: 16px; padding: 5px 12px; border-radius: 999px; background: rgba(146, 234, 255, .12); color: var(--signal); font-size: 13px; font-weight: 600; }
+.home-steps-grid h3 { margin: 0 0 10px; color: #fff; font-size: 21px; letter-spacing: -.02em; }
+.home-steps-grid p { margin: 0; line-height: 1.6; }
+.home-steps .text-link { color: var(--signal); }
+
+@media (max-width: 1000px) {
+  .audience-grid, .home-steps-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .welcome-grid .about-facts { grid-template-columns: 1fr; }
+  .work-intro { font-size: 16px; }
+}
+.service-gallery .split-heading p { color: var(--text); }
