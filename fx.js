@@ -32,7 +32,7 @@
       element.setAttribute("role", "button");
       element.tabIndex = 0;
       element.setAttribute("aria-label", "Agrandir l’image");
-      const open = () => { big.src = img.currentSrc || img.src; box.showModal(); };
+      const open = () => { big.src = img.src || img.currentSrc; box.showModal(); };
       element.addEventListener("click", open);
       element.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
