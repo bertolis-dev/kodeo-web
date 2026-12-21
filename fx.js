@@ -52,7 +52,9 @@
     ".service-tile", ".plan-card", ".offer-grid article", ".work-preview-grid article",
     ".application-card", ".photo-frame", ".scope-list > div", ".example-list article",
     ".question-list details", ".welcome-photo", ".welcome-grid > div", ".work-case",
-    ".live-board", ".steps li", ".rate-panel", ".estimator", ".advice-photo", ".demo-board"
+    ".live-board", ".steps li", ".rate-panel", ".estimator", ".advice-photo", ".demo-board",
+    ".split-heading", ".audience-grid article", ".commitment-grid li", ".home-steps-grid li",
+    ".related-card", ".cta-frame", ".intro-index a", ".about-facts li"
   ].join(","));
   const seen = new IntersectionObserver(entries => {
     for (const entry of entries) {
